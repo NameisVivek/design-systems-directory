@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Systemary — the design systems directory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#14171F;
+    --ink-2:#191D27;
+    --paper:#F0EEE6;
+    --paper-dim:#B9B7AE;
+    --line:#2A2E3A;
+    --line-soft:#20242F;
+    --amber:#E8A33D;
+    --amber-dim:#5A481F;
+    --slate:#8A90A0;
+
+    --c-examples:#E8A33D;
+    --c-tools:#6FB2E8;
+    --c-tokens:#7FD1A0;
+    --c-articles:#D98CC0;
+    --c-community:#E0846B;
+    --c-courses:#B79CE0;
+    --c-video:#F0866B;
+    --c-newsletters:#6BD4C7;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--ink);
+    color:var(--paper);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--amber);color:var(--ink);}
+
+  a{color:inherit;}
+
+  .wrap{
+    max-width:1120px;
+    margin:0 auto;
+    padding:0 28px;
+  }
+
+  /* ---------- Header / Hero ---------- */
+  header.hero{
+    padding:64px 0 40px;
+    border-bottom:1px solid var(--line);
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12.5px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--amber);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:18px;
+  }
+  .eyebrow .dot{
+    width:7px;height:7px;border-radius:50%;
+    background:var(--amber);
+    display:inline-block;
+  }
+  h1.title{
+    font-family:'Fraunces',serif;
+    font-optical-sizing:auto;
+    font-weight:600;
+    font-size:clamp(2.4rem, 5vw, 3.6rem);
+    line-height:1.03;
+    letter-spacing:-0.01em;
+    margin:0 0 18px;
+  }
+  h1.title em{
+    font-style:italic;
+    font-weight:400;
+    color:var(--amber);
+  }
+  p.sub{
+    font-size:17px;
+    line-height:1.6;
+    color:var(--slate);
+    max-width:600px;
+    margin:0 0 36px;
+  }
+
+  /* ---------- Search ---------- */
+  .search-shell{
+    position:relative;
+  }
+  .search-box{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    background:var(--ink-2);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:16px 18px;
+    transition:border-color .15s ease, box-shadow .15s ease;
+  }
+  .search-box:focus-within{
+    border-color:var(--amber);
+    box-shadow:0 0 0 3px rgba(232,163,61,0.12);
+  }
+  .search-box svg{flex-shrink:0;color:var(--slate);}
+  .search-box input{
+    flex:1;
+    background:none;
+    border:none;
+    outline:none;
+    color:var(--paper);
+    font-family:'Inter',sans-serif;
+    font-size:16px;
+  }
+  .search-box input::placeholder{color:var(--paper-dim);}
+  .kbd{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    color:var(--slate);
+    border:1px solid var(--line);
+    border-radius:5px;
+    padding:3px 6px;
+    flex-shrink:0;
+  }
+
+  .stats-row{
+    display:flex;
+    gap:22px;
+    margin-top:14px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:12.5px;
+    color:var(--slate);
+  }
+  .stats-row b{color:var(--paper);font-weight:600;}
+
+  /* ---------- Filter chips ---------- */
+  .filters{
+    padding:26px 0;
+    border-bottom:1px solid var(--line);
+    display:flex;
+    flex-wrap:wrap;
+    gap:9px;
+  }
+  .chip{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12.5px;
+    letter-spacing:.02em;
+    padding:8px 14px;
+    border-radius:999px;
+    border:1px solid var(--line);
+    background:transparent;
+    color:var(--slate);
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    transition:all .15s ease;
+    user-select:none;
+  }
+  .chip .swatch{
+    width:8px;height:8px;border-radius:2px;
+    flex-shrink:0;
+  }
+  .chip:hover{border-color:var(--slate);color:var(--paper);}
+  .chip.active{
+    background:var(--paper);
+    border-color:var(--paper);
+    color:var(--ink);
+  }
+  .chip.active .swatch{
+    box-shadow:0 0 0 1px var(--ink) inset;
+  }
+
+  /* ---------- Results meta ---------- */
+  .results-meta{
+    padding:22px 0 8px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:12.5px;
+    color:var(--slate);
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+  }
+
+  /* ---------- Grid ---------- */
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(310px, 1fr));
+    gap:14px;
+    padding:14px 0 40px;
+  }
+  .card{
+    position:relative;
+    background:var(--ink-2);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:20px 20px 20px 22px;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    text-decoration:none;
+    transition:transform .15s ease, border-color .15s ease, background .15s ease;
+    overflow:hidden;
+  }
+  .card::before{
+    content:'';
+    position:absolute;
+    left:0;top:0;bottom:0;
+    width:3px;
+    background:var(--cat-color, var(--amber));
+  }
+  .card:hover{
+    transform:translateY(-2px);
+    border-color:#3a3f4d;
+    background:#1D212C;
+  }
+  .card-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:10px;
+  }
+  .card-name{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:19px;
+    line-height:1.25;
+  }
+  .card-arrow{
+    color:var(--slate);
+    flex-shrink:0;
+    transition:transform .15s ease, color .15s ease;
+  }
+  .card:hover .card-arrow{
+    transform:translate(2px,-2px);
+    color:var(--amber);
+  }
+  .card-desc{
+    font-size:14px;
+    line-height:1.55;
+    color:var(--slate);
+    flex:1;
+  }
+  .card-bottom{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:4px;
+  }
+  .card-tag{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    letter-spacing:.04em;
+    text-transform:uppercase;
+    color:var(--cat-color, var(--amber));
+  }
+  .card-domain{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    color:#565b6b;
+  }
+
+  .empty-state{
+    padding:70px 20px;
+    text-align:center;
+    color:var(--slate);
+  }
+  .empty-state .glyph{
+    font-family:'Fraunces',serif;
+    font-size:40px;
+    color:var(--line);
+    margin-bottom:14px;
+  }
+  .empty-state p{margin:6px 0;font-size:14px;}
+  .empty-state .clear-btn{
+    margin-top:16px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:12.5px;
+    color:var(--amber);
+    background:none;
+    border:1px solid var(--amber-dim);
+    padding:8px 16px;
+    border-radius:999px;
+    cursor:pointer;
+  }
+  .empty-state .clear-btn:hover{background:rgba(232,163,61,0.08);}
+
+  /* ---------- Suggested / related ---------- */
+  .suggest-wrap{
+    padding:6px 0 46px;
+  }
+  .suggest-label{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11.5px;
+    text-transform:uppercase;
+    letter-spacing:.08em;
+    color:var(--slate);
+    margin-bottom:12px;
+  }
+  .suggest-pills{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  .suggest-pill{
+    font-family:'Inter',sans-serif;
+    font-size:13px;
+    padding:7px 13px;
+    border-radius:8px;
+    background:var(--ink-2);
+    border:1px solid var(--line);
+    color:var(--paper-dim);
+    cursor:pointer;
+    transition:all .15s ease;
+  }
+  .suggest-pill:hover{
+    border-color:var(--amber);
+    color:var(--paper);
+  }
+
+  footer{
+    border-top:1px solid var(--line);
+    padding:30px 0 60px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    color:#565b6b;
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+  footer a{color:var(--slate);text-decoration:none;}
+  footer a:hover{color:var(--amber);}
+
+  @media (max-width:600px){
+    header.hero{padding:44px 0 30px;}
+    .stats-row{flex-wrap:wrap;gap:14px;}
+    .grid{grid-template-columns:1fr;}
+    footer{flex-direction:column;}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow"><span class="dot"></span>A living directory, not a listicle</div>
+    <h1 class="title">Every design system<br>resource, <em>searchable.</em></h1>
+    <p class="sub">Real-world systems, the tools that build them, the podcasts and channels that talk about them, and the communities that argue about token naming at 2am. One search box, ranked and typo-tolerant.</p>
+
+    <div class="search-shell">
+      <div class="search-box">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <input type="text" id="searchInput" placeholder="Search “tokens”, “Polaris”, “podcast”, “YouTube”, “governance”…" autocomplete="off">
+        <span class="kbd">/</span>
+      </div>
+      <div class="stats-row">
+        <span><b id="statTotal">0</b> resources</span>
+        <span><b id="statCats">0</b> categories</span>
+        <span><b id="statVisible">0</b> shown now</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="filters" id="filterRow"></div>
+
+  <div class="results-meta">
+    <span id="resultsLabel">Showing all resources</span>
+    <span id="resultsCount"></span>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <div class="suggest-wrap" id="suggestWrap" style="display:none;">
+    <div class="suggest-label">Related searches</div>
+    <div class="suggest-pills" id="suggestPills"></div>
+  </div>
+
+  <footer>
+    <span>Systemary — a personal directory of design system resources. Not affiliated with any listed company.</span>
+    <span>Built for practitioners, by a practitioner.</span>
+  </footer>
+</div>
+
+<script>
+/* ---------------- DATA ---------------- */
+const CATS = {
+  examples:     {label:"Real systems",   color:"var(--c-examples)"},
+  tools:        {label:"Tools",          color:"var(--c-tools)"},
+  tokens:       {label:"Tokens",         color:"var(--c-tokens)"},
+  articles:     {label:"Articles",       color:"var(--c-articles)"},
+  community:    {label:"Community",      color:"var(--c-community)"},
+  courses:      {label:"Courses",        color:"var(--c-courses)"},
+  video:        {label:"Video & podcasts", color:"var(--c-video)"},
+  newsletters:  {label:"Newsletters",    color:"var(--c-newsletters)"},
+};
+
+const DATA = [
+  // ---- Real-world design systems ----
+  {name:"Shopify Polaris", cat:"examples", url:"https://polaris.shopify.com", domain:"polaris.shopify.com",
+    desc:"Commerce-focused system with unusually detailed content guidelines — voice, tone, even how to phrase error messages — alongside a full React library."},
+  {name:"IBM Carbon Design System", cat:"examples", url:"https://carbondesignsystem.com", domain:"carbondesignsystem.com",
+    desc:"Enterprise-grade and fully open source. The reference for accessibility rigor and token-driven architecture at scale."},
+  {name:"Atlassian Design System", cat:"examples", url:"https://atlassian.design", domain:"atlassian.design",
+    desc:"Battle-tested across a large multi-product suite. Strong on interaction patterns and a public token migration story worth studying."},
+  {name:"Google Material Design 3", cat:"examples", url:"https://m3.material.io", domain:"m3.material.io",
+    desc:"The default benchmark for cross-platform systems. Material You brings dynamic, personalized theming into the token layer itself."},
+  {name:"Apple Human Interface Guidelines", cat:"examples", url:"https://developer.apple.com/design/human-interface-guidelines", domain:"developer.apple.com",
+    desc:"Platform conventions rather than a component kit — essential reading for how a system communicates intent, not just specs."},
+  {name:"Microsoft Fluent 2", cat:"examples", url:"https://fluent2.microsoft.design", domain:"fluent2.microsoft.design",
+    desc:"Cross-surface system spanning web, Windows, and Teams, with a strong emphasis on motion and depth as system primitives."},
+  {name:"GitHub Primer", cat:"examples", url:"https://primer.style", domain:"primer.style",
+    desc:"An engineering-first system. Excellent reference for how a system reads when developers, not designers, are the primary authors."},
+  {name:"Adobe Spectrum", cat:"examples", url:"https://spectrum.adobe.com", domain:"spectrum.adobe.com",
+    desc:"Built to theme across a huge product portfolio. Good case study in scalable, swappable design tokens."},
+  {name:"Salesforce Lightning Design System", cat:"examples", url:"https://www.lightningdesignsystem.com", domain:"lightningdesignsystem.com",
+    desc:"The system credited with coining the term “design tokens.” Deep component and pattern coverage for dense enterprise UI."},
+  {name:"Ant Design", cat:"examples", url:"https://ant.design", domain:"ant.design",
+    desc:"Widely adopted open-source system with an opinionated, thorough component set and multi-framework implementations."},
+  {name:"Radix UI", cat:"examples", url:"https://www.radix-ui.com", domain:"radix-ui.com",
+    desc:"Unstyled, accessible component primitives — a favourite base layer for teams building their own token system on top."},
+  {name:"shadcn/ui", cat:"examples", url:"https://ui.shadcn.com", domain:"ui.shadcn.com",
+    desc:"Copy-paste component source built on Radix and Tailwind. Less a library, more a starting template you own outright."},
+  {name:"GitLab Pajamas", cat:"examples", url:"https://design.gitlab.com", domain:"design.gitlab.com",
+    desc:"Open-source system with transparent contribution and governance docs — useful reading for how decisions get made, not just shipped."},
+  {name:"GOV.UK Design System", cat:"examples", url:"https://design-system.service.gov.uk", domain:"design-system.service.gov.uk",
+    desc:"Widely cited alongside Polaris for documentation quality — explains when and why to use a pattern, not only what it looks like."},
+  {name:"U.S. Web Design System (USWDS)", cat:"examples", url:"https://designsystem.digital.gov", domain:"designsystem.digital.gov",
+    desc:"Public-sector system built for accessibility compliance and plain-language content across federal sites."},
+  {name:"Porsche Design System", cat:"examples", url:"https://designsystem.porsche.com", domain:"designsystem.porsche.com",
+    desc:"A brand-first system spanning digital and physical touchpoints — a good study in unifying identity beyond the screen."},
+
+  // ---- Tools ----
+  {name:"Figma", cat:"tools", url:"https://figma.com", domain:"figma.com",
+    desc:"Where most systems are still authored — components, variants, and now shared variables that map directly to design tokens."},
+  {name:"Style Dictionary", cat:"tokens", url:"https://styledictionary.com", domain:"styledictionary.com",
+    desc:"Open-source, free, industry-standard. Define a token once, export it to CSS, iOS, Android, and more automatically."},
+  {name:"Zeroheight", cat:"tools", url:"https://zeroheight.com", domain:"zeroheight.com",
+    desc:"Documentation platform that pulls live components from Figma and Storybook into one searchable hub — now with machine-readable docs for AI agents."},
+  {name:"Storybook", cat:"tools", url:"https://storybook.js.org", domain:"storybook.js.org",
+    desc:"Component-driven development environment for building and testing UI in isolation, state by state."},
+  {name:"Supernova", cat:"tools", url:"https://supernova.io", domain:"supernova.io",
+    desc:"End-to-end design system platform connecting Figma tokens to code across multiple output formats."},
+  {name:"Specify", cat:"tokens", url:"https://specifyapp.com", domain:"specifyapp.com",
+    desc:"Automated token syncing between design tools and codebases — keeps sources of truth from drifting apart."},
+  {name:"UXPin Merge", cat:"tools", url:"https://uxpin.com/merge", domain:"uxpin.com",
+    desc:"Brings real coded React components directly into the design canvas, so mockups can't drift from production."},
+  {name:"Chromatic", cat:"tools", url:"https://chromatic.com", domain:"chromatic.com",
+    desc:"Visual regression testing built on Storybook snapshots — catches unintended UI drift before it ships."},
+  {name:"Knapsack", cat:"tools", url:"https://knapsack.cloud", domain:"knapsack.cloud",
+    desc:"Enterprise-grade design system platform with strong governance and multi-team contribution workflows."},
+  {name:"Design Lint (Figma plugin)", cat:"tools", url:"https://www.figma.com/community/plugin/739567985475324767", domain:"figma.com",
+    desc:"Catches detached styles, inconsistent spacing, and off-system colors directly inside Figma files."},
+  {name:"Tokens Studio for Figma", cat:"tokens", url:"https://tokens.studio", domain:"tokens.studio",
+    desc:"The most widely used Figma plugin for managing design tokens with themes, aliasing, and Git sync."},
+  {name:"W3C Design Tokens Community Group", cat:"tokens", url:"https://www.designtokens.org", domain:"designtokens.org",
+    desc:"The effort to standardize a token file format across tools — read this before inventing your own schema."},
+
+  // ---- Articles / deep dives ----
+  {name:"Design Systems Collective", cat:"articles", url:"https://designsystemscollective.com", domain:"designsystemscollective.com",
+    desc:"A publication and newsletter dedicated entirely to design systems practice, case studies, and tooling."},
+  {name:"DesignSystems.one", cat:"articles", url:"https://www.designsystems.one/design-systems", domain:"designsystems.one",
+    desc:"A gallery of dozens of real-world systems with screenshots, token breakdowns, and side-by-side comparisons."},
+  {name:"“Atomic Design” by Brad Frost", cat:"articles", url:"https://atomicdesign.bradfrost.com", domain:"atomicdesign.bradfrost.com",
+    desc:"The methodology that shaped how most teams think about component hierarchy — atoms, molecules, organisms."},
+  {name:"Design Tokens: A Practical Guide", cat:"articles", url:"https://www.google.com/search?q=design+tokens+practical+guide", domain:"various",
+    desc:"Foundational reading on naming conventions, tiering (global vs. alias vs. component tokens), and rollout strategy."},
+  {name:"Fantasy — How We Build", cat:"articles", url:"https://fantasy.co/latest/figma-design-system-ai-components", domain:"fantasy.co",
+    desc:"A first-hand account of turning a Figma system into a machine-readable file and generating real components with AI."},
+
+  // ---- Community ----
+  {name:"Design Systems Slack", cat:"community", url:"https://github.com/designsystemscoalition/design-systems-slack", domain:"github.com",
+    desc:"The largest dedicated Slack for discussing systems, style guides, and pattern libraries with fellow practitioners."},
+  {name:"Design.Systems", cat:"community", url:"https://www.design.systems", domain:"design.systems",
+    desc:"An open, practitioner-run community with articles, events, and a welcoming space for people newer to the discipline."},
+  {name:"DesignOps Assembly", cat:"community", url:"https://www.designopsassembly.com", domain:"designopsassembly.com",
+    desc:"Community focused on the operational side of systems — governance, adoption metrics, and cross-team rollout."},
+  {name:"Designer Slack Communities directory", cat:"community", url:"https://www.designerslack.community/type/design-system", domain:"designerslack.community",
+    desc:"A meta-directory of Slack communities filtered specifically to the design-system tag."},
+
+  // ---- Courses / structured learning ----
+  {name:"Design Systems course — Frontend Masters", cat:"courses", url:"https://frontendmasters.com/courses/design-systems/", domain:"frontendmasters.com",
+    desc:"A structured, code-first course on building and shipping a design system end to end."},
+  {name:"Interaction Design Foundation — Design Systems", cat:"courses", url:"https://www.interaction-design.org/courses", domain:"interaction-design.org",
+    desc:"Self-paced foundational course covering the theory and governance side of systems work."},
+  {name:"Nathan Curtis — EightShapes", cat:"courses", url:"https://medium.com/eightshapes-llc", domain:"medium.com",
+    desc:"Long-running practitioner writing on token naming, component API design, and organizational rollout, from one of the field's most cited voices."},
+
+  // ---- Video & podcasts ----
+  {name:"Design Systems WTF (zeroheight)", cat:"video", url:"https://podcasts.apple.com/us/podcast/design-systems-wtf/id1709453556", domain:"podcasts.apple.com",
+    desc:"Fortnightly podcast from zeroheight where hosts answer one real design-system dilemma per episode, with live audience Q&A."},
+  {name:"The Design System Guide (podcast)", cat:"video", url:"https://learn.thedesignsystem.guide", domain:"thedesignsystem.guide",
+    desc:"Weekly interviews with design system leads at companies like Volvo, Kajabi, and Thomson Reuters — token strategy, stakeholder buy-in, adoption."},
+  {name:"Figma's YouTube channel", cat:"video", url:"https://www.youtube.com/@figma", domain:"youtube.com",
+    desc:"Official product walkthroughs, Config talks, and workflow breakdowns straight from the team building the tool most systems live in."},
+  {name:"Design Details (podcast archive)", cat:"video", url:"https://spec.fm/podcasts/design-details", domain:"spec.fm",
+    desc:"A long-running, highly regarded design podcast — deep, unhurried conversations that shaped how a generation of product designers think."},
+  {name:"This Is HCD", cat:"video", url:"https://thisishcd.com", domain:"thisishcd.com",
+    desc:"A podcast-plus-community covering human-centered design broadly, with recurring episodes on systems, versioning, and design ops."},
+  {name:"Wireframe (Adobe / Gimlet)", cat:"video", url:"https://www.adobe.com/max/wireframe.html", domain:"adobe.com",
+    desc:"Narrative-style design podcast with wide-ranging episodes — useful for the cultural and historical context around systemized design."},
+  {name:"DesignCourse (YouTube)", cat:"video", url:"https://www.youtube.com/@DesignCourse", domain:"youtube.com",
+    desc:"Practical UI/UX tutorials with a strong Figma focus, including component and design-system build-alongs."},
+
+  // ---- Newsletters / blogs ----
+  {name:"Figmalion", cat:"newsletters", url:"https://figmalion.com", domain:"figmalion.com",
+    desc:"Weekly newsletter curating the best Figma-adjacent stories, podcast episodes, and plugin releases — a good single feed to follow."},
+  {name:"UX Collective newsletter", cat:"newsletters", url:"https://uxdesign.cc", domain:"uxdesign.cc",
+    desc:"One of the largest UX publications on Medium, with a steady stream of design-systems-tagged essays and weekly link round-ups."},
+  {name:"zeroheight blog", cat:"newsletters", url:"https://zeroheight.com/blog", domain:"zeroheight.com",
+    desc:"Publishes zeroheight's annual State of Design Systems report plus regular essays on documentation, governance, and AI-readiness."},
+  {name:"EightShapes blog", cat:"newsletters", url:"https://medium.com/eightshapes-llc", domain:"medium.com",
+    desc:"Nathan Curtis and team's writing on component API decisions, naming, and the organizational side of running a system."},
+  {name:"Smashing Magazine — Design Systems tag", cat:"newsletters", url:"https://www.smashingmagazine.com/category/design-systems/", domain:"smashingmagazine.com",
+    desc:"Long-form, well-edited articles on design systems from a publication with two decades of front-end and UX credibility."},
+];
+
+/* ---------------- STATE ---------------- */
+let activeCat = "all";
+let query = "";
+
+/* ---------------- RENDER ---------------- */
+const grid = document.getElementById('grid');
+const filterRow = document.getElementById('filterRow');
+const resultsLabel = document.getElementById('resultsLabel');
+const resultsCount = document.getElementById('resultsCount');
+const suggestWrap = document.getElementById('suggestWrap');
+const suggestPills = document.getElementById('suggestPills');
+
+function buildFilters(){
+  let html = `<button class="chip active" data-cat="all">All resources</button>`;
+  for(const key in CATS){
+    html += `<button class="chip" data-cat="${key}">
+      <span class="swatch" style="background:${CATS[key].color}"></span>${CATS[key].label}
+    </button>`;
+  }
+  filterRow.innerHTML = html;
+  filterRow.querySelectorAll('.chip').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      activeCat = btn.dataset.cat;
+      filterRow.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+      btn.classList.add('active');
+      render();
+    });
+  });
+}
+
+// Lightweight synonym map so common alternate phrasings still find the right cards.
+const SYNONYMS = {
+  "video": ["podcast","youtube","channel"],
+  "podcast": ["video","youtube","audio"],
+  "youtube": ["video","channel"],
+  "blog": ["newsletter","article","writing"],
+  "newsletter": ["blog","articles"],
+  "google": ["material"],
+  "google's system": ["material"],
+  "apple": ["hig","human interface"],
+  "microsoft": ["fluent"],
+  "adobe": ["spectrum"],
+  "shopify": ["polaris"],
+  "atlassian": ["jira","confluence"],
+  "ai": ["ai components","artificial intelligence","claude","copilot"],
+  "component": ["components"],
+  "token": ["tokens","design tokens"],
+  "plugin": ["plugins","figma plugin"],
+  "governance": ["ownership","adoption","rollout"],
+  "figma": ["tokens studio","design lint"],
+};
+
+function expandQuery(q){
+  const terms = new Set([q]);
+  for(const key in SYNONYMS){
+    if(q.includes(key)){
+      SYNONYMS[key].forEach(s=>terms.add(s));
+    }
+  }
+  return Array.from(terms);
+}
+
+// Very small Levenshtein-style tolerance check for single-typo matches on short tokens.
+function fuzzyIncludes(haystack, needle){
+  if(needle.length < 4) return haystack.includes(needle);
+  if(haystack.includes(needle)) return true;
+  // allow one character difference for close-but-not-exact matches
+  const words = haystack.split(/\s+/);
+  for(const w of words){
+    if(Math.abs(w.length - needle.length) > 1) continue;
+    let diff = 0;
+    const len = Math.max(w.length, needle.length);
+    for(let i=0;i<len;i++){
+      if(w[i] !== needle[i]) diff++;
+      if(diff > 1) break;
+    }
+    if(diff <= 1) return true;
+  }
+  return false;
+}
+
+function scoreItem(item, terms){
+  const name = item.name.toLowerCase();
+  const desc = item.desc.toLowerCase();
+  const cat = (item.cat + " " + CATS[item.cat].label).toLowerCase();
+  let score = 0;
+  for(const t of terms){
+    if(!t) continue;
+    if(name === t) score += 100;
+    else if(name.startsWith(t)) score += 40;
+    else if(name.includes(t)) score += 25;
+    else if(fuzzyIncludes(name, t)) score += 12;
+
+    if(cat.includes(t)) score += 15;
+    if(desc.includes(t)) score += 8;
+    else if(fuzzyIncludes(desc, t)) score += 3;
+  }
+  return score;
+}
+
+function matches(item){
+  const inCat = activeCat === "all" || item.cat === activeCat;
+  if(!inCat) return false;
+  if(!query) return true;
+  const terms = expandQuery(query.toLowerCase().trim());
+  return scoreItem(item, terms) > 0;
+}
+
+function rankResults(items){
+  if(!query) return items;
+  const terms = expandQuery(query.toLowerCase().trim());
+  return items
+    .map(item => ({item, score: scoreItem(item, terms)}))
+    .sort((a,b) => b.score - a.score)
+    .map(x => x.item);
+}
+
+const RELATED_TERMS = ["design tokens","governance","Figma plugin","accessibility","component API","content guidelines","AI components","podcast","YouTube channel","newsletter","documentation","theming"];
+
+function render(){
+  const filtered = rankResults(DATA.filter(matches));
+
+  document.getElementById('statTotal').textContent = DATA.length;
+  document.getElementById('statCats').textContent = Object.keys(CATS).length;
+  document.getElementById('statVisible').textContent = filtered.length;
+
+  resultsLabel.textContent = query
+    ? `Results for “${query}”`
+    : (activeCat === "all" ? "Showing all resources" : `Filtered to ${CATS[activeCat].label}`);
+  resultsCount.textContent = `${filtered.length} of ${DATA.length}`;
+
+  if(filtered.length === 0){
+    grid.innerHTML = "";
+    grid.appendChild(emptyState());
+    suggestWrap.style.display = "block";
+    renderSuggestions();
+    return;
+  }
+
+  suggestWrap.style.display = "none";
+  grid.innerHTML = filtered.map(item => `
+    <a class="card" href="${item.url}" target="_blank" rel="noopener" style="--cat-color:${CATS[item.cat].color}">
+      <div class="card-top">
+        <div class="card-name">${escapeHtml(item.name)}</div>
+        <svg class="card-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+      </div>
+      <div class="card-desc">${escapeHtml(item.desc)}</div>
+      <div class="card-bottom">
+        <span class="card-tag">${CATS[item.cat].label}</span>
+        <span class="card-domain">${item.domain}</span>
+      </div>
+    </a>
+  `).join('');
+}
+
+function emptyState(){
+  const div = document.createElement('div');
+  div.style.gridColumn = "1 / -1";
+  div.className = "empty-state";
+  div.innerHTML = `
+    <div class="glyph">∅</div>
+    <p>Nothing matches “${escapeHtml(query)}” yet.</p>
+    <p>Try a broader term, or clear filters and browse by category.</p>
+    <button class="clear-btn" id="clearBtn">Clear search &amp; filters</button>
+  `;
+  div.querySelector('#clearBtn').addEventListener('click', ()=>{
+    query = "";
+    activeCat = "all";
+    document.getElementById('searchInput').value = "";
+    filterRow.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+    filterRow.querySelector('[data-cat="all"]').classList.add('active');
+    render();
+  });
+  return div;
+}
+
+function renderSuggestions(){
+  suggestPills.innerHTML = RELATED_TERMS.map(t=>`<button class="suggest-pill">${t}</button>`).join('');
+  suggestPills.querySelectorAll('.suggest-pill').forEach(p=>{
+    p.addEventListener('click', ()=>{
+      query = p.textContent;
+      document.getElementById('searchInput').value = query;
+      render();
+    });
+  });
+}
+
+function escapeHtml(str){
+  const d = document.createElement('div');
+  d.textContent = str;
+  return d.innerHTML;
+}
+
+/* ---------------- EVENTS ---------------- */
+const searchInput = document.getElementById('searchInput');
+searchInput.addEventListener('input', (e)=>{
+  query = e.target.value.trim();
+  render();
+});
+
+document.addEventListener('keydown', (e)=>{
+  if(e.key === '/' && document.activeElement !== searchInput){
+    e.preventDefault();
+    searchInput.focus();
+  }
+});
+
+/* ---------------- INIT ---------------- */
+buildFilters();
+render();
+</script>
+</body>
+</html>
